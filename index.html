@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1628" />
+  <meta name="description" content="بطاقة أعمال رقمية — محمدو ولد محمد ولد الرهينة" />
+
+  <title>محمدو ولد الرهينة</title>
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card-wrapper">
+
+  <!-- ══════════════════════════════════════════ HERO -->
+  <header class="hero">
+    <div class="profile-wrap">
+      <img id="profile-img" src="" alt="" class="profile-img" />
+      <span class="profile-ring" aria-hidden="true"></span>
+    </div>
+
+    <h1 class="hero-name" id="full-name"></h1>
+    <p class="hero-tagline" id="tagline"></p>
+
+    <div class="gold-rule" aria-hidden="true">
+      <span class="diamond"></span>
+    </div>
+
+    <ul class="positions-list" id="positions" aria-label="المناصب"></ul>
+  </header>
+
+  <!-- ══════════════════════════════════════════ BIO -->
+  <section class="section reveal" aria-labelledby="bio-label">
+    <p class="section-label" id="bio-label">نبذة</p>
+    <p class="bio-text" id="bio-text"></p>
+  </section>
+
+  <!-- ══════════════════════════════════════════ DOMAIN CARDS -->
+  <section class="section reveal" aria-labelledby="domains-label">
+    <p class="section-label" id="domains-label">المجالات</p>
+    <div class="cards-grid" id="cards-grid" role="list"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ GALLERY -->
+  <section class="section reveal" aria-labelledby="gallery-label">
+    <p class="section-label" id="gallery-label">معرض الصور</p>
+    <div class="gallery-grid" id="gallery-grid" role="list" aria-label="معرض صور"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ CONTACT -->
+  <section class="section reveal" aria-labelledby="contact-label">
+    <p class="section-label" id="contact-label">تواصل</p>
+    <div class="contact-buttons">
+
+      <a id="btn-call" href="#" class="btn btn-call" role="button">
+        <span class="btn-icon" aria-hidden="true">📞</span>
+        اتصال
+      </a>
+
+      <a id="btn-whatsapp" href="#" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" role="button">
+        <span class="btn-icon" aria-hidden="true">💬</span>
+        واتساب
+      </a>
+
+      <button id="btn-vcard" class="btn btn-vcard" type="button">
+        <span class="btn-icon" aria-hidden="true">💾</span>
+        حفظ جهة الاتصال
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ FOOTER -->
+  <footer class="footer">
+    <div class="gold-rule" aria-hidden="true">
+      <span class="diamond"></span>
+    </div>
+    <p class="footer-text">Digital Business Card</p>
+  </footer>
+
+</div><!-- /card-wrapper -->
+
+<!-- ══════════════════════════════════════════ PHOTO MODAL -->
+<div id="photo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <div class="modal-inner">
+    <button id="modal-close" class="modal-close" aria-label="إغلاق">✕</button>
+    <img id="modal-img" src="" alt="" />
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

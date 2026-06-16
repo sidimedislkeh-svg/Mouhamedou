@@ -1,0 +1,462 @@
+/* ============================================================
+   LUXURY BUSINESS CARD — STYLE.CSS
+   Palette: Navy #0A1628 | Gold #C9A84C | Light Gold #E8C97A
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700&display=swap');
+
+/* === TOKENS === */
+:root {
+  --navy:       #0A1628;
+  --navy-deep:  #060D1A;
+  --navy-mid:   #112040;
+  --navy-light: #1A2F50;
+  --gold:       #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim:   #8B6E2A;
+  --white:      #FFFFFF;
+  --white-60:   rgba(255,255,255,0.60);
+  --white-20:   rgba(255,255,255,0.12);
+
+  --font-ar:    'Cairo', 'Segoe UI', Arial, sans-serif;
+  --font-en:    'Playfair Display', Georgia, serif;
+
+  --radius:     12px;
+  --radius-lg:  20px;
+  --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-gold: 0 4px 30px rgba(201,168,76,0.20);
+  --shadow-deep: 0 8px 40px rgba(0,0,0,0.45);
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--navy-deep);
+  color: var(--white);
+  font-family: var(--font-ar);
+  direction: rtl;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* === GOLD DIVIDER === */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px auto;
+  width: 80%;
+  max-width: 260px;
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.gold-rule .diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* === WRAPPER === */
+.card-wrapper {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 60px;
+}
+
+/* ─── HERO ─────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+  padding: 52px 24px 40px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* subtle radial glow behind name */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 30%,
+    rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* corner ornaments */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Profile image */
+.profile-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(201,168,76,0.12), var(--shadow-deep);
+  display: block;
+  background: var(--navy-light);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.profile-img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 8px rgba(201,168,76,0.20), var(--shadow-deep);
+}
+
+/* gold ring pulse */
+.profile-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.25);
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1);   opacity: .6; }
+  50%       { transform: scale(1.06); opacity: .2; }
+}
+
+/* Name */
+.hero-name {
+  font-size: clamp(1.35rem, 5vw, 1.65rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.hero-name span {
+  color: var(--gold-light);
+}
+
+/* Tagline */
+.hero-tagline {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+  font-family: var(--font-en);
+}
+
+/* Positions list */
+.positions-list {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.positions-list li {
+  font-size: 0.82rem;
+  color: var(--white-60);
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 6px 14px;
+  border-inline-start: 2px solid var(--gold-dim);
+  text-align: start;
+  background: var(--white-20);
+  border-radius: 4px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.positions-list li:hover {
+  background: rgba(201,168,76,0.08);
+  color: var(--white);
+}
+
+/* ─── SECTION BASE ─────────────────────────────────────────── */
+.section {
+  padding: 32px 20px;
+  background: var(--navy);
+}
+
+.section + .section {
+  border-top: 1px solid var(--white-20);
+}
+
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: var(--font-en);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* ─── BIO ───────────────────────────────────────────────────── */
+.bio-text {
+  font-size: 0.92rem;
+  color: var(--white-60);
+  line-height: 1.85;
+  text-align: center;
+  font-weight: 300;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* ─── DOMAIN CARDS ─────────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.domain-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: var(--radius);
+  padding: 18px 10px;
+  text-align: center;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+}
+
+.domain-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+.card-icon {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  font-size: 0.66rem;
+  color: var(--white-60);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ─── GALLERY ───────────────────────────────────────────────── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--navy-mid);
+  border: 1px solid var(--white-20);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  display: block;
+}
+
+.gallery-thumb:hover {
+  transform: scale(1.04);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(201,168,76,0.25);
+  z-index: 1;
+  position: relative;
+}
+
+/* ─── PHOTO MODAL ──────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 13, 26, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-inner {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+}
+
+#modal-img {
+  width: 100%;
+  max-height: 75dvh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  border: 1px solid rgba(201,168,76,0.30);
+  background: var(--navy-mid);
+  display: block;
+}
+
+.modal-close {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy-deep);
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: background var(--transition), transform var(--transition);
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: var(--gold-light);
+  transform: scale(1.1);
+}
+
+/* ─── CONTACT BUTTONS ──────────────────────────────────────── */
+.contact-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font-ar);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-call {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  color: var(--navy-deep);
+}
+
+.btn-call:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 24px rgba(201,168,76,0.40);
+}
+
+.btn-whatsapp {
+  background: #128C7E;
+  color: var(--white);
+}
+
+.btn-whatsapp:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 24px rgba(18,140,126,0.35);
+}
+
+.btn-vcard {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+}
+
+.btn-vcard:hover {
+  background: rgba(201,168,76,0.08);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.20);
+}
+
+.btn-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ────────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 20px 16px 32px;
+  background: var(--navy-deep);
+  border-top: 1px solid var(--white-20);
+}
+
+.footer-text {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ─── SCROLL REVEAL ─────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── MEDIA QUERIES ─────────────────────────────────────────── */
+@media (min-width: 420px) {
+  .cards-grid { gap: 14px; }
+  .card-subtitle { font-size: 0.70rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
