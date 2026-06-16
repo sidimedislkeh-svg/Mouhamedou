@@ -42,7 +42,7 @@ const CONFIG = {
   ],
 
   /* --- الصور --- */
-  profileImage: "images/profile.webp",
+  profileImage: "profile.webp",
   galleryImages: [
     "images/gallery-1.webp",
     "images/gallery-2.webp",
